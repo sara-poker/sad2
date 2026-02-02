@@ -1,0 +1,208 @@
+{% extends layout_path %}
+
+{% load static %}
+{% load i18n %}
+
+{% load jformat %}
+
+{% block title %}لیست تست ها{% endblock %}
+
+{% block vendor_css %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'vendor/libs/datatables-bs5/datatables.bootstrap5.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/datatables-checkboxes-jquery/datatables.checkboxes.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/flatpickr/flatpickr.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/datatables-rowgroup-bs5/rowgroup.bootstrap5.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/@form-validation/umd/styles/index.min.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/flatpickr/flatpickr.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/select2/select2.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/libs/spinkit/spinkit.css' %}" />
+{% endblock vendor_css %}
+
+{% block vendor_js %}
+  {{ block.super }}
+  <script src="{% static 'vendor/libs/datatables-bs5/datatables-bootstrap5.js' %}"></script>
+  <script src="{% static 'vendor/libs/moment/moment.js' %}"></script>
+  <script src="{% static 'libs/jdate/jdate.min.js' %}"></script>
+  <script src="{% static 'vendor/libs/flatpickr/flatpickr.js' %}"></script>
+  <script src="{% static 'libs/flatpickr/flatpickr-jdate.js' %}"></script>
+  <script src="{% static 'libs/flatpickr-jalali/dist/l10n/fa.js' %}"></script>
+  <script src="{% static 'vendor/libs/@form-validation/umd/bundle/popular.min.js' %}"></script>
+  <script src="{% static 'vendor/libs/@form-validation/umd/plugin-bootstrap5/index.min.js' %}"></script>
+  <script src="{% static 'vendor/libs/@form-validation/umd/plugin-auto-focus/index.min.js' %}"></script>
+
+  <script src="{% static 'vendor/libs/select2/select2.js' %}"></script>
+
+
+{% endblock vendor_js %}
+
+{% block page_css %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'vendor/css/pages/cards-advance.css' %}" />
+  <style>
+    .clickable-row {
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .clickable-row:hover {
+      background-color: #ebf5f6;
+    }
+  </style>
+{% endblock page_css %}
+
+{% block page_js %}
+  {{ block.super }}
+  <script src="{% static 'js/tables-datatables-basic.js' %}"></script>
+  <script src="{% static 'js/form-layouts.js' %}"></script>
+  {#  <script>#}
+  {#    document.addEventListener('DOMContentLoaded', function() {#}
+  {#      const rows = document.querySelectorAll('.clickable-row');#}
+  {#      rows.forEach(row => {#}
+  {#        row.addEventListener('click', () => {#}
+  {#          window.location.href = row.dataset.href;#}
+  {#        });#}
+  {#      });#}
+  {#    });#}
+  {#  </script>#}
+{% endblock page_js %}
+
+{% block content %}
+  <h4 class="py-3 mb-4">
+    <span class="text-muted fw-light">  تست اتصال /</span> جدول تست ها
+  </h4>
+  <div class="row">
+    <div class="col-lg-12  mb-4">
+      <div class="card h-100 p-4">
+        <div class="row">
+          <form class="row g-3" action="{{ vpn.id }}" method="get">
+            <div class="col-md-2">
+              <label class="form-label" for="select2Basic">سال:</label>
+              <select disabled class="select2 form-select form-select" data-allow-clear="true" id="select2Basic"
+                      name="selected_date">
+                <option label="نمایش همگانی" value="0">نمایش همگانی</option>
+                <option label="1401" value="14010101">1401</option>
+                <option label="1402" value="14020101">1402</option>
+                <option label="1403" value="14030101">1403</option>
+
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="select2Success">اپراتور</label>
+              <div class="select2-success">
+                <select class="select2 form-select" id="select2Success" multiple disabled>
+                  <option value="1" selected>ایرانسل</option>
+                  <option value="2" selected>همراه اول</option>
+                  <option value="3" selected>رایتل</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="select2Basic">اپلیکیشن:</label>
+              <select disabled class="select2 form-select form-select-lg" data-allow-clear="true" id="select2Basic"
+                      name="vpn">
+                <option label="singapore" value="0">نمایش همگانی</option>
+                {% for item in vpn %}
+                  <option label="{{ item.name }}" value="{{ item.id }}"
+                          {% if selected_vpn == item.id|stringformat:"s" %}selected{% endif %}>{{ item.name }}</option>
+                {% endfor %}
+              </select>
+
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="select2Basic2">استان:</label>
+              <select disabled class="select2 form-select form-select-lg" data-allow-clear="true" id="select2Basic2"
+                      name="country">
+                <option label="singapore" value="0">نمایش همگانی</option>
+                {% for item in country %}
+                  <option label="{{ item.name }}" value="{{ item.id }}"
+                          {% if selected_country == item.id|stringformat:"s" %}selected{% endif %}>{{ item.persian_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="select2Basic3">وضعیت:</label>
+
+              <select disabled class="select2 form-select form-select-lg" data-allow-clear="true" id="select2Basic3"
+                      name="server_country">
+                <option label="singapore" value="0">نمایش همگانی</option>
+                {% for item in country_server %}
+                  <option label="{{ item.name }}" value="{{ item.id }}"
+                          {% if selected_country_server == item.id|stringformat:"s" %}selected{% endif %}>{{ item.persian_name }}</option>
+                {% endfor %}
+              </select>
+
+            </div>
+            <div class="col-md-1">
+              <label class="form-label" for="select2Basic3">.</label>
+              <br>
+              <button disabled class="btn btn-primary" type="submit" id="applyFilter">اعمال فیلتر</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h5 class="card-header">لیست تست ها</h5>
+    <div class="card-datatable table-responsive pt-0">
+      <table class="datatables-direct-basic table">
+        <thead>
+        <tr>
+          <th>تاریخ</th>
+          <th>شهر</th>
+          <th>اپراتور</th>
+          <th>نتیجه</th>
+          <th>اپلیکیشن</th>
+          <th>کاربر</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for test in tests %}
+          <tr class="clickable-row" data-href="{% url 'test_detail' test.id %}">
+          <td>
+            {#            {{ test.date }}#}
+            {{ test.date|jformat:"%H:%M | %Y/%m/%d" }}
+          </td>
+          <td>
+            {{ test.city }}
+          </td>
+          <td>
+            {{ test.isp.name }} |
+            <img alt="{{ test.isp.name }}"
+                 src="{% static 'img/ispLogo/RGB/' %}{{ test.isp.id }}.png"
+                 height="25"
+                 onerror="this.onerror=null; this.src='{% static 'img/MyFile/logo.png' %}';">
+          </td>
+          <td>
+            {% if test.status == "Filter" %}
+              <span class="badge bg-label-success">فیلتر</span>
+            {% elif test.status == "Without Filter" %}
+              <span class="badge bg-label-danger">بدون فیلتر</span>
+            {% endif %}
+          </td>
+          <td>
+            {{ test.app.name }} |
+            <img alt="{{ test.app.name }}"
+                 src="{% static 'img/appsLogo/' %}{{ test.app.id }}.png"
+                 height="25"
+                 onerror="this.onerror=null; this.src='{% static 'img/MyFile/logo.png' %}';"
+            >
+          </td>
+          <td>
+            <img class="rounded-circle" alt="{{ test.user.name }}"
+                 src="{% static 'img/avatars/' %}{{ test.user.username }}.png"
+                 width="32"> |
+            {{ test.user.name }}
+          </td>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+{% endblock %}
